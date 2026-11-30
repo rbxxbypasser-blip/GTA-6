@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" class="loading-fonts">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15101c">
+<meta name="referrer" content="no-referrer">
+<title>Grand Theft GTA</title>
+<link rel="icon" href="https://grandtheftgta.com/favicon.ico" type="image/x-icon">
+<link rel="preload" href="https://grandtheftgta.com/assets/barlow-condensed-500.woff2" as="font" type="font/woff2" crossorigin referrerpolicy="no-referrer">
+<link rel="preload" href="https://grandtheftgta.com/assets/kumbh-sans.woff2" as="font" type="font/woff2" crossorigin referrerpolicy="no-referrer">
+<link rel="stylesheet" href="https://grandtheftgta.com/launch.css" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="https://grandtheftgta.com/touch-controls.css" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="https://grandtheftgta.com/scenery.css" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="https://grandtheftgta.com/settings.css" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="https://grandtheftgta.com/settings-previews.css" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="https://grandtheftgta.com/controller.css" referrerpolicy="no-referrer">
+<script defer src="https://grandtheftgta.com/touch-controls.js" referrerpolicy="no-referrer"></script>
+<script defer src="https://grandtheftgta.com/scenery.js" referrerpolicy="no-referrer"></script>
+<script defer src="https://grandtheftgta.com/settings-data.js" referrerpolicy="no-referrer"></script>
+<script defer src="https://grandtheftgta.com/settings-previews.js" referrerpolicy="no-referrer"></script>
+<script defer src="https://grandtheftgta.com/controller.js" referrerpolicy="no-referrer"></script>
+<script defer src="https://grandtheftgta.com/controller-input.js" referrerpolicy="no-referrer"></script>
+<script defer src="https://grandtheftgta.com/keyboard-bindings.js" referrerpolicy="no-referrer"></script>
+<script defer src="https://grandtheftgta.com/scroll-fade.js" referrerpolicy="no-referrer"></script>
+<script defer src="https://grandtheftgta.com/settings.js" referrerpolicy="no-referrer"></script>
+<script defer src="https://grandtheftgta.com/menu-audio.js" referrerpolicy="no-referrer"></script>
+<script defer src="https://grandtheftgta.com/visit-counter.js" referrerpolicy="no-referrer"></script>
+<script defer src="https://grandtheftgta.com/launch.js" referrerpolicy="no-referrer"></script>
+<style>
+#pkill-skip{position:fixed;left:10px;bottom:10px;z-index:2147483647;font:600 11px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:9px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:rgba(10,8,14,.55);color:#fff;cursor:pointer;opacity:.55}
+#pkill-skip.hit{opacity:1;border-color:#9f6;color:#cfa}
+#diag{position:fixed;inset:0;z-index:2147483646;display:none;place-items:center;background:#120d18;color:#f3eaf5;font:14px/1.6 system-ui,sans-serif;padding:24px}
+#diag.show{display:grid}
+#diag div{max-width:34em;background:#1d1426;border:1px solid #6a4a78;border-radius:10px;padding:18px 20px}
+#diag b{display:block;font:600 17px/1.3 system-ui,sans-serif;margin-bottom:10px;color:#f7a8cd}
+#diag code{font:600 12px/1 ui-monospace,monospace;background:#2b1d36;padding:2px 5px;border-radius:3px}
+#cinema-footer{display:none!important}
+#film.ending{padding-bottom:0!important}
+#dc-gate{position:fixed;inset:0;z-index:2147483645;display:none;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 38%,#241731,#0b0810 68%),#0b0810;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-family:"Kumbh Sans",system-ui,sans-serif;color:#f6eef8;text-align:center}
+#dc-gate.show{display:grid;animation:dc-in .3s ease-out both}
+@keyframes dc-in{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}
+#dc-card{width:min(400px,92vw);background:#1c1224;border:1px solid #6d4a7c;border-radius:14px;padding:26px 22px 20px;box-shadow:0 24px 70px #000000c9}
+#dc-card h2{margin:0 0 8px;font:500 30px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.8px;color:#fff}
+#dc-card p{margin:0 0 20px;font-size:15px;line-height:1.5;color:#cdbdd4}
+#dc-join{display:flex;align-items:center;justify-content:center;gap:9px;padding:15px 18px;border-radius:8px;text-decoration:none;font:500 19px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1px;color:#1b1020;background:#f6a8cb;border:2px solid #ffd9e9}
+#dc-join:active{transform:scale(.97)}
+#dc-join svg{width:21px;height:21px;flex:none}
+#dc-later{display:block;width:100%;margin-top:14px;padding:8px;background:none;border:0;color:#9d8ba6;font:500 14px system-ui,sans-serif;cursor:pointer}
+#dc-later:hover{color:#fff}
+</style>
+</head>
+<body>
+<svg class="pad-symbol-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="ps-cross" viewBox="0 0 24 24"><path d="m6 6 12 12 M18 6 6 18"></path></symbol>
+  <symbol id="ps-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6"></circle></symbol>
+  <symbol id="ps-square" viewBox="0 0 24 24"><rect x="5.4" y="5.4" width="13.2" height="13.2"></rect></symbol>
+  <symbol id="ps-triangle" viewBox="0 0 24 24"><path d="M12 4.6 20.4 18.6H3.6Z"></path></symbol>
+</svg>
+
+<main aria-label="Grand Theft GTA" id="game">
+  <section id="loading" aria-label="Loading screen">
+    <video id="download-art" class="loading-art" poster="https://grandtheftgta.com/assets/downloading-still.webp" crossorigin="anonymous" referrerpolicy="no-referrer" muted playsinline preload="auto" draggable="false" disablepictureinpicture aria-hidden="true" src="https://media.grandtheftgta.com/video/f3fc1c95fa3ee381/downloading.mp4" style="--focus: 65%;"></video>
+    <img class="download-logo" src="https://grandtheftgta.com/assets/download-logo.png" alt="Grand Theft GTA" width="1024" height="1024" draggable="false" referrerpolicy="no-referrer">
+  </section>
+
+  <div id="frame" style="--text: 1; --luma: 1;">
+    <video draggable="false" id="film" crossorigin="anonymous" referrerpolicy="no-referrer" disablepictureinpicture disableremoteplayback playsinline muted preload="metadata" aria-label="Launch cinematic"></video>
+    <div id="stage" style="--caption-size: 22.5px;">
+      <section id="cover" aria-label="Grand Theft GTA launch screen">
+        <img draggable="false" class="key-art" src="https://grandtheftgta.com/assets/cover.webp" alt="" referrerpolicy="no-referrer">
+        <video id="title-motion" crossorigin="anonymous" referrerpolicy="no-referrer" playsinline muted preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+        <div class="launch-strip">
+          <span>Reverse-engineered browser port</span>
+          <div class="launch-play">
+            <button type="button" data-action="start" aria-describedby="affiliation-note"><span class="button-label">PLAY GTGTA</span><kbd class="pc-key" data-key-hint="start" aria-hidden="true"><span>Enter ↵</span></kbd><i class="key pad-key pad-cross" aria-hidden="true"><svg class="ps-symbol" viewBox="0 0 24 24" focusable="false"><use href="#ps-cross"></use></svg></i></button>
+            <small id="affiliation-note">Unaffiliated with Rockstar Games</small>
+          </div>
+        </div>
+      </section>
+      <section id="menu" aria-label="Initial setup"></section>
+      <div id="transport" role="status"></div>
+    </div>
+    <div id="cinema-footer">
+      <div id="cinema-controls">
+        <button class="prompt" data-action="share"><span class="button-label">Pass it on</span><kbd class="pc-key" data-key-hint="share" aria-hidden="true"><span>Y</span></kbd><i class="key pad-key pad-triangle" aria-hidden="true"><svg class="ps-symbol" viewBox="0 0 24 24" focusable="false"><use href="#ps-triangle"></use></svg></i></button>
+        <a id="x-share-link" class="prompt" aria-label="Share on X" href="https://x.com/intent/tweet?url=https%3A%2F%2Fgrandtheftgta.com%2F" target="_blank" rel="noopener noreferrer"><span class="button-label">Share on</span><svg class="x-logo" aria-hidden="true" focusable="false" viewBox="0 0 1200 1227" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z" fill="white"></path></svg><kbd class="pc-key" data-key-hint="shareX" aria-hidden="true"><span>X</span></kbd><i class="key pad-key pad-cross" aria-hidden="true"><svg class="ps-symbol" viewBox="0 0 24 24" focusable="false"><use href="#ps-cross"></use></svg></i></a>
+        <a id="x-follow-link" class="prompt" aria-label="Follow @bakdotdev on X" aria-keyshortcuts="A" href="https://x.com/bakdotdev" target="_blank" rel="noopener noreferrer"><span class="button-label">FOLLOW @BAKDOTDEV</span><kbd class="pc-key" data-key-hint="followX" aria-hidden="true"><span>A</span></kbd></a>
+      </div>
+      <p id="visitor-count">
+        <span class="visitor-label">RICK'S COUNT</span>
+        <span id="visitor-total"></span>
+        <span id="visitor-presence"><span id="visitor-online"></span> ONLINE</span>
+      </p>
+    </div>
+    <div id="toast"></div>
+  </div>
+
+  <div id="touch-pad" role="group" aria-label="On-screen Xbox controls">
+    <button class="trigger bumper lb" type="button" aria-label="Left bumper"><span>LB</span></button>
+    <button class="trigger bumper rb" type="button" aria-label="Right bumper"><span>RB</span></button>
+    <button class="trigger lt" type="button" aria-label="Left trigger"><span>LT</span></button>
+    <button class="trigger rt" type="button" aria-label="Right trigger"><span>RT</span></button>
+    <div class="stick-group left-side">
+      <button class="stick left-stick" type="button" aria-label="Left stick"><span class="stick-cap">LS</span></button>
+      <div class="face-buttons d-pad" role="group" aria-label="Directional pad">
+        <button class="face dpad-up" type="button" aria-label="D-pad up"><span aria-hidden="true"></span></button>
+        <button class="face dpad-left" type="button" aria-label="D-pad left"><span aria-hidden="true"></span></button>
+        <button class="face dpad-right" type="button" aria-label="D-pad right"><span aria-hidden="true"></span></button>
+        <button class="face dpad-down" type="button" aria-label="D-pad down"><span aria-hidden="true"></span></button>
+      </div>
+      <button class="system-button select-button" type="button" aria-label="Select (Xbox View)"><span><svg viewBox="0 0 18 16" aria-hidden="true"><path d="M5.5 4.5h10v8h-10zM3 10.5H2v-9h11v1"></path></svg></span></button>
+    </div>
+    <div class="stick-group right-side">
+      <button class="stick right-stick" type="button" aria-label="Right stick"><span class="stick-cap">RS</span></button>
+      <div class="face-buttons" role="group" aria-label="Face buttons">
+        <button class="face y" type="button" aria-label="Y button"><span>Y</span></button>
+        <button class="face x" type="button" aria-label="X button"><span>X</span></button>
+        <button class="face b" type="button" aria-label="B button"><span>B</span></button>
+        <button class="face a" type="button" aria-label="A button"><span>A</span></button>
+      </div>
+      <button class="system-button start-button" type="button" aria-label="Start (Xbox Menu)"><span><svg viewBox="0 0 18 16" aria-hidden="true"><path d="M2.5 3.5h13m-13 4.5h13m-13 4.5h13"></path></svg></span></button>
+    </div>
+  </div>
+
+  <section id="loading-hud" class="loading-progress" aria-label="Loading progress" style="--ready-at: 36%;">
+    <div class="loading-caption" aria-hidden="true"><i class="loading-spinner"></i><span>Loading <span id="loading-percent">(0%)</span></span></div>
+    <div class="download-actions">
+      <p id="download-detail">Compiled world shaders (.fxc)</p>
+      <button type="button" class="download-start" data-action="start"><span class="button-label">Start</span><kbd class="pc-key" data-key-hint="start" aria-hidden="true"><span>Enter ↵</span></kbd><i class="key pad-key pad-cross" aria-hidden="true"><svg class="ps-symbol" viewBox="0 0 24 24" focusable="false"><use href="#ps-cross"></use></svg></i></button>
+    </div>
+    <span class="download-mark"><i aria-hidden="true"></i>Ready to start</span>
+    <div class="loading-track" role="progressbar" aria-label="Loading" aria-describedby="download-detail" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="--progress: 0;"><div></div></div>
+  </section>
+
+  <div class="sr-only" role="status" aria-live="polite" id="status">Loading.</div>
+  <div id="fullscreen-tools">
+    <button type="button" id="fullscreen-toggle" aria-label="Enter fullscreen" title="Enter fullscreen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="expand" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path><path class="collapse" d="M9 3v6H3m12-6v6h6m0 6h-6v6m-6 0v-6H3"></path></svg>
+    </button>
+    <p id="fullscreen-help" role="status">For fullscreen on mobile, add Grand Theft GTA to your Home Screen, then open it from there.</p>
+  </div>
+</main>
+
+<dialog id="binding-dialog" aria-labelledby="binding-title" aria-describedby="binding-instructions">
+  <h2 id="binding-title"></h2>
+  <p id="binding-instructions" role="status" tabindex="-1"></p>
+  <div><button type="button" data-key-default>Restore default</button><button type="button" data-key-cancel>Cancel</button></div>
+</dialog>
+
+<dialog id="rotate-screen" aria-labelledby="rotate-title">
+  <div class="scenery scenery--settings" aria-hidden="true"><i class="scene-frond-edges"></i><i class="scene-palm-fronds"></i><i class="scene-palm-ink"></i></div>
+  <div class="rotate-message">
+    <svg class="rotate-icon" viewBox="0 0 112 96" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="rotate-glass" x2=".78" y2="1"><stop stop-color="#f4acce"></stop><stop offset="1" stop-color="#a370be"></stop></linearGradient>
+        <path id="turn-arrow" d="M53 9c22-2 41 13 44 33l7-2-7 17-14-12 8-2C88 27 73 15 54 15z"></path>
+      </defs>
+      <use href="#turn-arrow" fill="#f3a2bd" stroke="#25172e" stroke-width="4" stroke-linejoin="round"></use>
+      <use href="#turn-arrow" fill="#f3a2bd"></use>
+      <g transform="rotate(31 49 50)" stroke-linejoin="round">
+        <rect x="29" y="14" width="39" height="71" rx="7" fill="#231a2b" stroke="#25172e" stroke-width="7"></rect>
+        <rect x="29" y="14" width="39" height="71" rx="7" stroke="#fff7f5" stroke-width="3.5"></rect>
+        <rect x="34" y="22" width="29" height="53" rx="2.5" fill="url(#rotate-glass)"></rect>
+        <path d="m48 35 3.4 9 9.6.4-7.5 6 2.4 9.3-7.9-5.5-8 5.5 2.5-9.3-7.5-6 9.6-.4z" fill="#fff6ee" stroke="#33223d" stroke-width="2"></path>
+        <path d="M44 79.5h9" stroke="#fff7f5" stroke-width="2" stroke-linecap="round"></path>
+      </g>
+    </svg>
+    <h1 id="rotate-title">Rotate to landscape</h1>
+  </div>
+</dialog>
+
+<p id="font-error" role="alert">The interface fonts couldn’t load. <a href="https://grandtheftgta.com/">Retry</a></p>
+<noscript>Enable JavaScript to start Grand Theft GTA.</noscript>
+
+<button id="pkill-skip" type="button">Skip +10s</button>
+<div id="diag"><div></div></div>
+
+<script>
+/* ---------- paywall killer ---------- */
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.has('gate')) return;
+  var DEBUG = q.has('debug');
+  var KEEP = ['loading','frame','stage','cover','menu','transport','film','cinema-footer',
+    'cinema-controls','toast','touch-pad','loading-hud','status','fullscreen-tools',
+    'binding-dialog','rotate-screen','font-error','game','download-art','download-logo',
+    'title-motion','visitor-count','pkill-skip','diag'];
+  var SIGNAL = /pay|gate|lock|unlock|premium|checkout|wall|offer|price|subscri|upgrade|stripe|donate|tip|buy|purchase/i;
+  var MONEY  = /(€|\$|£)\s?\d|\bunlock\b|\bpay\b|\bbuy\b|purchase|continue for|subscri|upgrade|donate|support the/i;
+  var btn = document.getElementById('pkill-skip');
+  var film = function () { return document.getElementById('film'); };
+
+  function resume() {
+    var f = film(); if (!f || !f.paused || f.currentTime === 0) return;
+    f.play().catch(function () {});
+    setTimeout(function () { if (f.paused && !f.ended) f.play().catch(function () {}); }, 400);
+  }
+  function unstick(el) {
+    var f = film(); if (!f) return;
+    var t0 = f.currentTime;
+    setTimeout(function () {
+      if (f.paused || Math.abs(f.currentTime - t0) < 0.2) {
+        f.currentTime = Math.min(f.duration || 1e9, t0 + 8);
+        f.play().catch(function () {});
+      }
+    }, 2500);
+    if (el && el.remove) el.remove();
+  }
+  function cleanShell() {
+    ['body','html','frame'].forEach(function (sel) {
+      var n = document.getElementById(sel) || document.querySelector(sel);
+      if (!n) return;
+      if (n.id !== 'frame') n.classList.forEach(function (c) {
+        if (/pay|gate|lock|premium|blur|dim|modal/i.test(c)) n.classList.remove(c);
+      });
+      n.style.removeProperty('overflow');
+      n.style.removeProperty('filter');
+      n.style.removeProperty('opacity');
+    });
+  }
+  function looksLikeGate(el) {
+    if (!el || el.nodeType !== 1 || KEEP.indexOf(el.id) > -1) return false;
+    if (el.closest('#touch-pad') || el.closest('#fullscreen-tools') || el.closest('#pkill-skip')) return false;
+    var cls = typeof el.className === 'string' ? el.className : (el.className.baseVal || '');
+    if (SIGNAL.test(el.id + ' ' + cls + ' ' + (el.getAttribute('aria-label') || ''))) return true;
+    var box = el.getBoundingClientRect();
+    if (box.width < innerWidth * 0.25 || box.height < 40) return false;
+    return MONEY.test((el.innerText || '').slice(0, 500));
+  }
+  function kill(el) {
+    if (!el || el.dataset.pk) return;
+    el.dataset.pk = '1';
+    el.style.setProperty('display', 'none', 'important');
+    el.style.setProperty('visibility', 'hidden', 'important');
+    if (el.tagName === 'DIALOG' && el.open) { try { el.close(); } catch (e) {} }
+    if (DEBUG) console.log('[pk] killed', el);
+    cleanShell(); resume(); unstick(el);
+    btn.classList.add('hit'); btn.textContent = 'gate blocked';
+    setTimeout(function () { btn.classList.remove('hit'); btn.textContent = 'Skip +10s'; }, 2000);
+  }
+  function sweep() {
+    document.querySelectorAll(
+      'dialog[open],[id*=pay],[class*=pay],[id*=gate],[class*=gate],[id*=lock],[class*=lock],' +
+      '[id*=premium],[class*=premium],[id*=unlock],[class*=unlock],[id*=checkout],[class*=checkout],' +
+      '[class*=modal],[class*=overlay],[class*=offer],[class*=wall]'
+    ).forEach(function (el) { if (looksLikeGate(el)) kill(el); });
+  }
+  function skip(sec) {
+    var f = film(); if (!f) return;
+    f.currentTime = Math.min(f.duration || 1e9, f.currentTime + (sec || 10));
+    f.play().catch(function () {});
+  }
+  btn.addEventListener('click', function () { skip(10); });
+  addEventListener('keydown', function (e) { if (e.key === ']') skip(10); });
+
+  addEventListener('DOMContentLoaded', function () {
+    sweep();
+    new MutationObserver(function (muts) {
+      for (var m of muts) {
+        for (var n of m.addedNodes) {
+          if (n.nodeType !== 1) continue;
+          if (looksLikeGate(n)) kill(n);
+          else if (n.querySelectorAll) n.querySelectorAll('*').forEach(function (c) { if (looksLikeGate(c)) kill(c); });
+        }
+        if (m.type === 'attributes' && m.target.open && looksLikeGate(m.target)) kill(m.target);
+      }
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['open','class','style'] });
+    var t = 0, iv = setInterval(function () { sweep(); if (++t > 240) clearInterval(iv); }, 400);
+  });
+})();
+
+/* ---------- load diagnostic ---------- */
+setTimeout(function () {
+  var cssOk = getComputedStyle(document.body).overflow === 'hidden';
+  var jsOk  = typeof GTGTA_MEDIA_CDN !== 'undefined';
+  if (cssOk && jsOk) return;
+  var box = document.querySelector('#diag div');
+  box.innerHTML =
+    '<b>' + (cssOk ? 'Scripts blocked' : 'Stylesheets blocked') + '</b>' +
+    (cssOk
+      ? 'Your HTML and CSS arrived, but the 12 remote <code>.js</code> files never executed — so nothing can drive the page. '
+      : 'Your CSS never applied, so the page renders as raw markup with big images. ') +
+    'Both point at the same thing: this host is refusing cross-origin files from grandtheftgta.com. ' +
+    'Try the same file on Netlify Drop or GitHub Pages before changing the code.';
+  document.getElementById('diag').classList.add('show');
+}, 3500);
+
+/* ---------- Discord gate: kills the ending card, opens the join screen ---------- */
+(function () {
+  var INVITE = 'https://discord.gg/MK9wgBPp7C';
+  var film = document.getElementById('film');
+  var gate, halted = false, shown = false, wasMuted = true;
+  if (!film) return;
+
+  function build() {
+    gate = document.createElement('div');
+    gate.id = 'dc-gate';
+    gate.setAttribute('role', 'dialog');
+    gate.setAttribute('aria-modal', 'true');
+    gate.setAttribute('aria-label', 'Full access');
+    gate.innerHTML =
+      '<div id="dc-card">' +
+        '<h2>Full access</h2>' +
+        '<p>The rest of Grand Theft GTA, early builds and updates live in the Discord. Join to keep playing.</p>' +
+        '<a id="dc-join" href="' + INVITE + '" target="_blank" rel="noopener noreferrer">' +
+          '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.5A19.6 19.6 0 0 0 15.4 3l-.3.7a14.6 14.6 0 0 1 4.3 1.4 13.9 13.9 0 0 0-11.9 0A14.6 14.6 0 0 1 11.8 3.7L11.5 3a19.6 19.6 0 0 0-4.9 1.5C3.6 9.3 2.7 14 3.1 18.6a19.7 19.7 0 0 0 6 3l.7-1.2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4a12.8 12.8 0 0 1-2 1l.7 1.2a19.7 19.7 0 0 0 6-3c.5-5.3-.9-9.9-3.4-14.1ZM9.4 15.8c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm5.2 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>' +
+          'Join Discord' +
+        '</a>' +
+        '<button id="dc-later" type="button">Continue without joining</button>' +
+      '</div>';
+    document.body.appendChild(gate);
+    gate.querySelector('#dc-later').addEventListener('click', close);
+  }
+
+  function open() {
+    if (shown) return;
+    shown = true; halted = true;
+    wasMuted = film.muted;
+    film.pause();
+    film.muted = true;
+    film.style.setProperty('display', 'none', 'important');   // kill the ending card
+    if (!gate) build();
+    gate.classList.add('show');
+    var link = gate.querySelector('#dc-join');
+    if (link) link.focus({ preventScroll: true });
+  }
+
+  function close() {
+    if (!gate) return;
+    gate.classList.remove('show');
+    halted = false;
+    film.style.removeProperty('display');
+    film.muted = wasMuted;
+    film.play().catch(function () {});
+  }
+
+  // Event order matters: deferred launch.js registers its own 'ended' handler after
+  // this inline script, so it runs second. Check on the next tick instead.
+  film.addEventListener('ended', function () {
+    if (shown) return;
+    setTimeout(function () {
+      if (shown || typeof scene === 'undefined' || scene !== 'end') return;
+      open();
+    }, 80);
+  });
+
+  // Watchdog: fires no matter which handler wins the race.
+  setInterval(function () {
+    if (!shown && typeof scene !== 'undefined' && scene === 'end') open();
+    if (halted && !film.paused) film.pause();
+  }, 200);
+
+  addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && gate && gate.classList.contains('show')) close();
+  });
+})();
+</script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" crossorigin="anonymous"></script>
+</body>
+</html>
